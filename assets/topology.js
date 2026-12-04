@@ -71,14 +71,14 @@ const designs = {
     ['audit',3,0,'storage','Review history','Records corrections and publication decisions for traceability.'],
   ],
   'operational-access': [
-    ["identity", 2, 0, "control", "IAM identity context", "Supplies verified principal and role attributes used for scoped authorization."],
-    ['consumer',0,1,'user','Operator or agent','Invokes a typed operation with resource parameters.'],
-    ['api',1,1,'cloud','API gateway','Validates identity and resolves authenticated scope.'],
-    ['policy',2,1,'control','Policy evaluator','Authorizes the operation and scope before querying backing services.'],
-    ['query',3,1,'tool','Query adapter','Translates the allowed operation to a bounded, paginated lookup.'],
-    ['records',4,1,'database','Operational store','Returns projected fields within the authorized scope.'],
-    ['audit',2,2,'telemetry','Decision audit','Records the policy outcome and request correlation without the data payload.'],
-    ['resource',4,2,'cloud','Cloud resource API','Supplies live resource state where a supported query requires it.'],
+    ["alert",0,1,"telemetry","Application alert","Starts a remediation workflow for the affected resource."],
+    ["workflow",1,1,"service","Workflow runner","Carries the alert scope through the pre-check, action and verification."],
+    ["before",2,0,"tool","GraphQL pre-check","Calls query/ to inspect current state before a change."],
+    ["decision",3,0,"control","Action needed?","Skips remediation when the pre-check finds the condition already resolved."],
+    ["action",3,1,"tool","GraphQL remediation","Calls remediate/ for the scoped operation. Its response describes execution."],
+    ["resource",4,1,"cloud","Cloud resource","The target whose state the operation changes."],
+    ["after",3,2,"tool","GraphQL post-check","Calls query/ again to check the resulting state."],
+    ["result",2,2,"service","Workflow outcome","Distinguishes a verified recovery, an unnecessary action, and an unresolved condition."],
   ],
   lifecycle: [
     ["lock", 2, 0, "database", "DynamoDB lease", "A conditional write ties an operation generation to one active reconciler. A stale worker must reacquire before advancing."],
@@ -99,7 +99,7 @@ const edges = {
   billing: [["agg", "quarantine", "Rejected event and reason"],['meter','queue','Usage event'],['queue','agg','Account and window'],['rules','agg','Rule version'],['agg','ledger','Calculated usage'],['ledger','audit','Calculation record'],['ledger','send','Publication record'],['send','sink','Charge record']],
   'release-testing': [["compare", "artifacts", "Paired evidence bundle"],['change','plan','Build comparison'],['plan','review','Check and assertion'],['fixtures','review','Fixture version'],['review','base','Approved fixture'],['review','candidate','Same fixture'],['base','compare','Baseline observation'],['candidate','compare','Candidate observation'],['compare','human','Differences and coverage']],
   'incident-response': [["publish", "embed", "Approved revision"],['console','cases','Observations and outcomes'],['cases','curate','Candidate lesson'],['curate','publish','Evidence and provenance'],['publish','audit','Review decision'],['embed','index','Versioned embedding'],['index','later','Scoped retrieval']],
-  'operational-access': [["policy", "identity", "Resolve principal"],["identity", "policy", "Verified attributes"],['consumer','api','Typed request'],['api','policy','Trusted identity and scope'],['policy','query','Authorized operation'],['policy','audit','Allow or deny outcome'],['query','records','Scoped lookup'],['query','resource','Bounded live query']],
+  'operational-access': [["alert","workflow","Alert and resource scope"],["workflow","before","query/ before change"],["before","decision","Observed condition"],["decision","action","Condition still active"],["decision","result","Already resolved"],["action","resource","Apply scoped change"],["action","after","Action returned; verify"],["resource","after","Observed resource state"],["after","result","Expected state reached or still unresolved"]],
   lifecycle: [["control", "lock", "Conditional acquisition"],["lock", "control", "Lease or conflict"],['request','desired','Target generation'],['desired','control','Current checkpoint'],['control','cloud','Next incomplete action'],['cloud','check','Candidate capacity'],['signals','check','Health observations'],['check','worker','Incomplete operation'],['worker','control','Retry']],
 };
 
