@@ -7,3 +7,5 @@ The site includes eight engineering case studies with illustrative diagrams. The
 Each case study includes a worked request flow, labeled handoffs, and an exception path.
 
 The component diagrams show provider-neutral cloud services, stores, and agent context boundaries.
+
+Named model and cloud services illustrate possible implementations in the public reference designs.
