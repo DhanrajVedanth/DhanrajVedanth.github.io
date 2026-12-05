@@ -1,0 +1,113 @@
+import { n, e, s, m, lane } from './dsl.js';
+
+export const finops = [
+  {
+    id: 'fo-flow',
+    title: 'Plan, gather, calculate, narrate',
+    description: 'Models plan and explain; code produces every number. One routing decision means what runs is exactly what the customer approved.',
+    nodes: [
+      n('cust', 'Customer', 0, 1, 'user', 'Product UI', 'Asks a question about credits, idle firewalls, add-on spend or a forecast, through the platform root agent.'),
+      n('clar', 'Clarify form', 1, 0, 'user', 'Ask, don’t guess', 'When nothing can classify the question, a form with every capability pre-ticked asks instead of guessing, so asking is never worse than guessing.'),
+      n('plan', 'Planner + router', 1, 1, 'agent', 'Gemini Flash', 'Decides conversational vs data, which capabilities and which tools, validated against an allowlist, with keyword and generic fallbacks. The platform shows the plan for approval.'),
+      n('scope', 'Scope resolution', 1, 2, 'control', 'In code', 'Resolves tenant, listings and environment from the authenticated platform context before any model runs. A serial number narrows the whole run to one listing.'),
+      n('coord', 'Coordinator', 2, 1, 'agent', 'Claude, dispatcher only', 'Dispatches the approved sub-agents in one parallel turn and hands their output to the report builder. It does not do arithmetic.'),
+      n('work', 'Data workers', 3, 0, 'agent', 'Four, read-only', 'Credit state, idle firewalls, add-on audit and billing forecast. Each owns one tool set and returns data verbatim.'),
+      n('build', 'Report builder', 3, 1, 'control', 'Pure code', 'A deterministic tool: per-listing posture, idle rollups, add-on rollups, forecast reshape and rate recommendation. Narrative slots are left empty.'),
+      n('qr', 'Qrator', 4, 0, 'cloud', 'Backend', 'The operations service the workers read through.'),
+      n('nar', 'Narrator', 4, 1, 'agent', 'Flash or Claude', 'Writes prose only. Broad questions get a templated Flash summary; specific "why" and "what if" questions get a short Claude reasoning session.'),
+      n('merge', 'Merge + validate', 4, 2, 'control', 'Typed report', 'Merges narrative into the built structure, validates it as a typed report, drops prose for any capability that did not run, and orders widgets by intent.'),
+    ],
+    zones: [
+      { label: 'Numbers come from here', nodes: ['build'], tone: 'deadline' },
+      { label: 'Read-only', nodes: ['work'], tone: 'trust' },
+    ],
+    edges: [
+      e('cust', 'plan', 'question'),
+      e('plan', 'clar', 'ambiguous', 'feedback'),
+      e('plan', 'coord', 'approved plan'),
+      e('scope', 'coord', 'tenant, listings'),
+      e('coord', 'work', 'dispatch'),
+      e('work', 'coord', 'JSON', 'async'),
+      e('coord', 'build', 'build_report'),
+      e('work', 'qr', 'read-only queries'),
+      e('build', 'nar', 'structure'),
+      e('nar', 'merge', 'prose'),
+      e('merge', 'cust', 'tables, charts, narrative', 'feedback'),
+    ],
+    steps: [
+      s('Plan', ['cust', 'plan', 'clar'], 'A fast model turns the question into capabilities. If it truly cannot, the customer is asked rather than guessed at.'),
+      s('Scope', ['scope'], 'Tenant, listings and environment are fixed in code from authenticated context.'),
+      s('Gather', ['coord', 'work', 'qr'], 'Four read-only workers run in parallel, each with its own tool set.'),
+      s('Calculate', ['build'], 'A deterministic builder produces every figure. The model writes none of them.'),
+      s('Narrate', ['nar', 'merge'], 'Prose is written around the numbers and merged into a typed, validated report.'),
+    ],
+    failures: [
+      { when: 'A worker returns nothing or errors', then: 'its error joins the report, the other capabilities still render, and the skipped section gets blank prose rather than "no findings".' },
+      { when: 'The deadline arrives mid-run', then: 'the already-captured structured report is used with fallback prose instead of failing.' },
+      { when: 'The narrator fails or times out', then: 'a reasoning session falls back to Flash, then to a deterministic narrative that is schema-valid.' },
+    ],
+  },
+
+  {
+    id: 'fo-numbers',
+    kind: 'sequence',
+    title: 'Numbers never come from the model',
+    description: 'The structured report is captured by a hook, so the model never re-serializes it, and the narrator is told exactly which capabilities did not run so it cannot claim "no findings" for a check that never happened.',
+    lanes: [
+      lane('co', 'Coordinator', 'agent'),
+      lane('bd', 'Report builder', 'control'),
+      lane('rt', 'Narration router', 'agent'),
+      lane('nr', 'Narrator', 'agent'),
+      lane('mg', 'Merge + validate', 'control'),
+      lane('cu', 'Customer', 'user'),
+    ],
+    groups: [
+      { label: 'Phase 1: the SDK session', from: 0, to: 1, tone: 'neutral' },
+      { label: 'Phase 2: driven by code', from: 2, to: 6, tone: 'trust' },
+    ],
+    messages: [
+      m('co', 'bd', 'build_report(worker JSON)', 'The coordinator passes the workers’ output into the deterministic builder.'),
+      m('bd', 'co', 'structured report', 'A hook captures the tool’s structured result, so the coordinator never has to re-emit the whole report.', 'return'),
+      m('co', 'rt', 'question + structure + not_dispatched', 'Only after the coordinator session ends. Skipped capabilities carry an explicit sentinel.'),
+      m('rt', 'nr', 'Flash (broad) or reasoning (specific)', 'A router picks a templated summary for broad questions and a short reasoning session for specific ones. A precomputed date field answers "when does my billing month end", not model date math.'),
+      m('nr', 'mg', 'narrative-only JSON', 'The schema-constrained output contains prose slots only.'),
+      m('nr', 'mg', 'timeout or failure', 'Falls back from the reasoning session to Flash, then to a deterministic narrative that still validates.', 'fail'),
+      m('mg', 'cu', 'validated report', 'Prose for any capability that did not run is dropped, and widgets are ordered by what the customer asked.'),
+    ],
+  },
+
+  {
+    id: 'fo-routing',
+    title: 'One routing decision',
+    description: 'An earlier design had three places that could decide what to run, so execution could differ from what the customer approved. Now there is one, and the approved plan wins.',
+    nodes: [
+      n('q', 'Question + history', 0, 1, 'user', 'Turn input', 'The latest question plus a delimited history block, so "those firewalls" resolves.'),
+      n('plan', 'Approved plan', 1, 0, 'artifact', 'Wins when present', 'The capability set the platform showed and the customer approved.'),
+      n('kw', 'Keyword classifier', 1, 1, 'control', 'Only if confident', 'A fast, deterministic classifier. It decides only when it is confident.'),
+      n('fl', 'Flash router', 1, 2, 'agent', 'On abstain', 'A small model decides when the classifier abstains.'),
+      n('dec', 'Routing decision', 2, 1, 'control', 'Single authority', 'One function, with a rollback switch kept for safety, produces the capability set that will be dispatched.'),
+      n('go', 'Dispatch exactly these', 3, 0, 'service', 'Matches approval', 'What runs equals what was approved.'),
+      n('last', 'Coordinator decides', 3, 1, 'agent', 'Last resort', 'Only when no earlier stage could decide.'),
+      n('ask', 'Clarify form', 3, 2, 'user', 'Ask instead of guess', 'Offered when nothing can classify the question.'),
+    ],
+    edges: [
+      e('q', 'plan', 'plan exists'),
+      e('q', 'kw', 'no plan'),
+      e('q', 'fl', 'abstain'),
+      e('plan', 'dec'),
+      e('kw', 'dec', 'confident'),
+      e('fl', 'dec'),
+      e('dec', 'go'),
+      e('dec', 'last', 'last resort'),
+      e('dec', 'ask', 'unclassifiable'),
+    ],
+    steps: [
+      s('Plan wins', ['q', 'plan', 'dec', 'go'], 'If a plan was approved, its capabilities are what run.'),
+      s('Cheap before costly', ['kw', 'fl'], 'A keyword classifier decides first, then a small model, so most turns need no extra reasoning.'),
+      s('Never guess', ['ask', 'last'], 'If nothing can classify the question, ask the customer. The coordinator deciding is the last resort.'),
+    ],
+    failures: [
+      { when: 'The planner or router model is down', then: 'a keyword classifier and then a generic plan take over, so the agent still answers.' },
+    ],
+  },
+];

@@ -2,10 +2,15 @@
 
 [Engineering portfolio](https://dhanrajvedanth.github.io/)
 
-The site includes eight engineering case studies with illustrative diagrams. The public résumé is available as [a PDF](resume.pdf) and [LaTeX source](resume.tex).
+The site has eight engineering case studies with architecture diagrams. Each case study includes component and boundary views, sequence views for the critical paths, and the failure and recovery behaviour of the design. The diagrams describe design at a conceptual level: components, boundaries and how hard problems were handled. They contain no customer data, credentials, identifiers or internal endpoints.
 
-Each case study includes a worked request flow, labeled handoffs, and an exception path.
+The public résumé is available as [a PDF](resume.pdf) and [LaTeX source](resume.tex).
 
-The component diagrams show provider-neutral cloud services, stores, and agent context boundaries.
+## Structure
 
-Named model and cloud services illustrate possible implementations in the public reference designs.
+- `assets/data.js`: case-study text, status labels and stack tags.
+- `assets/arch/*.js`: one module per system, each exporting its diagrams as plain data (components on a column/row grid, edges, zones, walkthrough steps, failure cases).
+- `assets/arch/engine.js`: layout and SVG rendering for flow and sequence diagrams.
+- `assets/app.js`: routing and page rendering.
+
+It is a static site with no build step. To preview locally, serve the repository root with any static file server.

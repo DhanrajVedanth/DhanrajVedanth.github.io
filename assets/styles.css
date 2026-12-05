@@ -92,3 +92,27 @@ a:focus-visible, button:focus-visible, input:focus-visible {outline-color: var(-
 .technical-details ol {margin: 0 0 16px; padding-left: 1.25rem; color: var(--muted)}
 .technical-details p {margin-bottom: 0}
 .edge-label {fill: #c8d6e3; font: 13px system-ui, sans-serif; pointer-events: none}
+
+/* Architecture diagrams */
+.diagram-board.arch{height:auto;max-height:82vh;min-height:300px}
+.diagram-board .zone rect{stroke-dasharray:6 5;stroke-opacity:.75}
+.diagram-board .zone text{font:10px 'IBM Plex Mono';letter-spacing:.09em}
+.diagram-board .elabel rect{fill:#0b1726;fill-opacity:.94;stroke:#223a50}
+.diagram-board .elabel text{font:11px 'IBM Plex Mono'}
+.diagram-board .seq-n{font:700 10px 'IBM Plex Mono'}
+.diagram-board .msg:hover line{stroke-width:2.8}
+.diagram-board .node.focus rect:first-child{filter:drop-shadow(0 0 10px #d3f56c44)}
+.diagram-legend{display:flex;flex-wrap:wrap;gap:6px 20px;padding:10px 21px 0;font:10.5px 'IBM Plex Mono';color:#8eabc0}
+.diagram-legend i{display:inline-block;width:11px;height:11px;border:1.5px solid;border-radius:3px;margin-right:7px;vertical-align:-1px}
+.diagram-legend b{display:inline-block;width:24px;border-top-width:2px;margin-right:7px;vertical-align:3px}
+.failure-block{padding:6px 21px 22px}
+.failure-block h4{margin:18px 0 10px;font:11px 'IBM Plex Mono';letter-spacing:.12em;text-transform:uppercase;color:#f08a7e}
+.failure-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px}
+.failure{background:#15202f;border-left:3px solid #f08a7e;border-radius:7px;padding:11px 14px;font-size:13px;line-height:1.65;color:#cfe0ee}
+.failure span{font:700 10px 'IBM Plex Mono';letter-spacing:.1em;color:#f08a7e;margin-right:4px}
+.case-meta{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 4px}
+.status-chip{font:11px 'IBM Plex Mono';padding:4px 11px;border:1px solid #5b7f55;border-radius:6px;color:#bfe58f;background:#1a2a1d}
+.technical-details em{color:#f08a7e;font-style:normal;font-size:12px}
+@media(max-width:700px){.diagram-board.arch{overflow-x:auto}.diagram-board.arch svg{min-width:720px}}
+
+.diagram-board text.title{fill:#edf5ff;font:600 14px 'Space Grotesk'}
