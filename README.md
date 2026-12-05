@@ -4,7 +4,7 @@
 
 The site has eight engineering case studies with architecture diagrams. Each case study includes component and boundary views, sequence views for the critical paths, and the failure and recovery behaviour of the design. The diagrams describe design at a conceptual level: components, boundaries and how hard problems were handled. They contain no customer data, credentials, identifiers or internal endpoints.
 
-The public résumé is available as [a PDF](resume.pdf) and [LaTeX source](resume.tex).
+The one-page résumé is available as a [text-selectable PDF](resume.pdf) and [matching LaTeX source](resume.tex).
 
 ## Structure
 
