@@ -1,0 +1,64 @@
+index.html
+  s_9416b2fe5dca73::t_5ae6639bcedb8f 16,20
+assets/arch/commandcenter.js
+  s_9416b2fe5dca73::t_e0b4ea6e0382da 1-115
+assets/data.js
+  s_9416b2fe5dca73::t_3a423951f3e8a0 21-35,38-52,55-69,72-86,89-103,106-120,123-137,140-154
+assets/arch/troubleshooting.js
+  s_9416b2fe5dca73::t_0cc071b35eddcc 1-8,11-12,14-15,19-20,22-150
+  s_9416b2fe5dca73::t_cadd27bb760bdf 9-10,13,16-18
+  s_9416b2fe5dca73::t_a93337357461e8 21
+assets/arch/billing.js
+  s_9416b2fe5dca73::t_8e98fbafcb3843 1-122
+resume.tex
+  s_9416b2fe5dca73::t_5f1df278b68370 21
+assets/arch/engine.js
+  s_9416b2fe5dca73::t_350abcbc7e506e 1-4,6,10-72,75-148,150-177,179,185-194,196-232
+  s_9416b2fe5dca73::t_bb3331c497b4b0 5,7-9,73-74,149,178,180-184,195
+assets/arch/ignis.js
+  s_9416b2fe5dca73::t_c2bcb075af3051 1-128
+assets/arch/index.js
+  s_9416b2fe5dca73::t_3cae00de59cd38 1-20
+README.md
+  s_9416b2fe5dca73::t_d486640b9f5dc0 5,7,9,11-16
+assets/styles.css
+  s_9416b2fe5dca73::t_5ae6639bcedb8f 95-116
+  s_9416b2fe5dca73::t_cadd27bb760bdf 117-118
+assets/app.js
+  s_9416b2fe5dca73::t_5ae6639bcedb8f 60,65-66
+  s_9416b2fe5dca73::t_a34f4f35d28ae3 1-2,10,71,80-98,100-110,112
+  s_9416b2fe5dca73::t_c3aacfc2bbb210 3
+assets/arch/dsl.js
+  s_9416b2fe5dca73::t_176a7e356e385d 1-7
+assets/arch/finops.js
+  s_9416b2fe5dca73::t_5a9afe785c6c30 1-68,70-113
+  s_9416b2fe5dca73::t_5e7c07e501edae 69
+assets/arch/qrator.js
+  s_9416b2fe5dca73::t_17da6a506e246d 1-22,24-115
+  s_9416b2fe5dca73::t_d6e72a8fddae54 23
+assets/arch/lifecycle.js
+  s_9416b2fe5dca73::t_2be2715ccb818b 1-26,28-87,89-91,93-96,101-139
+  s_9416b2fe5dca73::t_b34f2e08ade3c9 27,92,97-100
+  s_9416b2fe5dca73::t_3cae00de59cd38 88
+assets/arch/gatekeeper.js
+  s_9416b2fe5dca73::t_e2a101431fee3b 3
+  s_9416b2fe5dca73::t_e86a8a5301e855 1-2,4-90,92-95,97-104,106,108-156
+  s_9416b2fe5dca73::t_87ce59c7bd1e69 96
+  s_9416b2fe5dca73::t_bb3331c497b4b0 91,105,107
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "e04be3811c7a0f8612fcafc8f37615239bd998b6",
+  "prompts": {},
+  "sessions": {
+    "s_9416b2fe5dca73": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "70bec5c7-c4b9-4585-b5c2-bbf9ed0e83a0",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Dhanraj Vedanth Raghunathan <dhanrajvedanth08@gmail.com>"
+    }
+  }
+}
