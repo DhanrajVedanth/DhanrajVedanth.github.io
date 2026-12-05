@@ -116,3 +116,12 @@ a:focus-visible, button:focus-visible, input:focus-visible {outline-color: var(-
 @media(max-width:700px){.diagram-board.arch{overflow-x:auto}.diagram-board.arch svg{min-width:720px}}
 
 .diagram-board text.title{fill:#edf5ff;font:600 14px 'Space Grotesk'}
+
+/* Approach page: align with the light theme */
+.about-callout {background: transparent; border: 1px solid var(--stroke); border-radius: 0}
+.about-callout p {color: var(--muted)}
+.timeline {max-width: none; margin: 36px 0 56px}
+.timeline-item strong {color: var(--muted)}
+.section-dark {border-color: var(--stroke)}
+.about-callout .btn, .about-callout .btn-primary {color: #fff}
+.warning {color: var(--muted)}
