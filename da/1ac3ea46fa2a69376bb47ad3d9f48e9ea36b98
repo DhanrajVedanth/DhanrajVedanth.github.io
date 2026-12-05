@@ -1,0 +1,26 @@
+assets/styles.css
+  s_9416b2fe5dca73::t_fb8481c452e336 119-124
+  s_9416b2fe5dca73::t_fa245da74d6a0a 125
+  s_9416b2fe5dca73::t_b93b047ac299ad 126-127
+index.html
+  s_9416b2fe5dca73::t_fb8481c452e336 16
+  s_9416b2fe5dca73::t_f7a05127e46caa 20
+assets/app.js
+  s_9416b2fe5dca73::t_81a3252504b86a 52
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "da1ac3ea46fa2a69376bb47ad3d9f48e9ea36b98",
+  "prompts": {},
+  "sessions": {
+    "s_9416b2fe5dca73": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "70bec5c7-c4b9-4585-b5c2-bbf9ed0e83a0",
+        "model": "unknown"
+      },
+      "human_author": "Dhanraj Vedanth Raghunathan <dhanrajvedanth08@gmail.com>"
+    }
+  }
+}
